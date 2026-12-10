@@ -19,13 +19,13 @@ const SIZES = {
 /* Paper colors — Black removed (never printed on). */
 const PAPER_COLORS = [
   ['Ivory','#f4ecdd'], ['White','#fbfaf7'], ['Oat','#e6dcc6'], ['Pistachio','#d3ddba'],
-  ['Light Sage','#cdd6c2'], ['Something Blue','#c3d0d8'], ['Blush Pink','#eccdcd'],
+  ['Light Sage','#cdd6c2'], ['Something Blue','#c3d0d8'], ['Blush','#eccdcd'],
   ['Coral Peach','#f0c6ad'], ['French Blue','#9fb2c4'], ['Beige','#e2d5bf']
 ];
 const ENV_COLORS = [
   ['Ivory','#f4ecdd'], ['Something Blue','#c3d0d8'], ['Pistachio','#d3ddba'], ['Terracotta','#c07a54'],
   ['French Blue','#9fb2c4'], ['Dusty Rose','#cfa6a3'], ['Brick Red','#9e4a3c'], ['Beige','#e2d5bf'],
-  ['Black','#211f1e'], ['Blush Pink','#eccdcd'], ['Light Sage','#cdd6c2'], ['Stone Gray','#b9b6ad'],
+  ['Black','#211f1e'], ['Blush','#eccdcd'], ['Light Sage','#cdd6c2'], ['Stone Gray','#b9b6ad'],
   ['Honey Gold','#d1a54a'], ['White','#fbfaf7'], ['Coral Peach','#f0c6ad'], ['Light Pink','#f2dbe0'],
   ['Smoky Blue','#8fa1ac'], ['Navy','#26384c'], ['Burgundy','#6d2f38'], ['Desert Sage','#b7bda6']
 ];
