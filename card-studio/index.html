@@ -412,7 +412,7 @@
    Card Studio v1 — Bliss Studio.  Client-side; canvas preview + jsPDF export.
    SIZE = the finished/closed card. A folded card prints on a bigger sheet that
    creases down to that size:
-     5×7 folded  → 7×10 sheet ;  A6 folded → A5 sheet ;  RSVP folded → 5×7 sheet.
+     5×7 folded  → 7×10 sheet ;  A6 folded → A5 sheet ;  3.5×5 (A1) folded → 5×7 sheet. (Internal key stays 'RSVP' to match Shopify variants and the backend.)
    Handmade deckle paper is never trimmed, so the PDF is the exact sheet size;
    "full bleed" = print edge-to-edge.
    ========================================================================== */
@@ -421,7 +421,7 @@
 const SIZES = {
   '5x7':  { label:'5 × 7', w:5.0,  h:7.0,  foldSheet:'7×10' },
   'A6':   { label:'A6',    w:4.25, h:6.0,  foldSheet:'A5'   },
-  'RSVP': { label:'RSVP',  w:3.25, h:4.75, foldSheet:'5×7'  }
+  'RSVP': { label:'3.5 × 5 (A1)', w:3.5, h:5.0, foldSheet:'5×7'  }
 };
 
 /* Paper colors — Black removed (never printed on). */
@@ -634,7 +634,7 @@ function buildSwatches(){
     p.appendChild(d);
   }
   const note=$('#paperStockNote');
-  if(avail.length<PAPER_COLORS.length){ note.classList.remove('hidden'); note.innerHTML=`Folded ${SIZES[state.size].label} prints on a larger <strong>${SIZES[state.size].foldSheet}</strong> sheet, which we stock only in <strong>Ivory &amp; White</strong>. Want another color? Choose Flat, or pick RSVP (folds from a 5×7 sheet, stocked in every color).`; }
+  if(avail.length<PAPER_COLORS.length){ note.classList.remove('hidden'); note.innerHTML=`Folded ${SIZES[state.size].label} prints on a larger <strong>${SIZES[state.size].foldSheet}</strong> sheet, which we stock only in <strong>Ivory &amp; White</strong>. Want another color? Choose Flat, or pick the 3.5 × 5 (A1) size, which folds from a 5×7 sheet stocked in every color.`; }
   else note.classList.add('hidden');
 
   const e=$('#envSwatches');e.innerHTML='';
