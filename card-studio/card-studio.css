@@ -54,6 +54,9 @@
 #card-studio .chip small{display:block;color:var(--bliss-text-mid);font-size:.78rem;margin-top:2px}
 #card-studio .chip:hover{border-color:var(--bliss-navy-mid)}
 #card-studio .chip.sel{border-color:var(--bliss-navy);background:#fff;box-shadow:0 0 0 2px rgba(20,40,60,.12)}
+#card-studio .cs-title{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+#card-studio .cs-title h1{font-family:var(--font-serif);font-weight:600;color:var(--bliss-navy);font-size:2.1rem;margin:0}
+#card-studio .cs-beta{font-family:var(--font-sans);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:3px 10px;background:#fdf1de;color:#8a5a2f;border:1px solid #ecd3ab}
 #card-studio .toggle2{display:flex;gap:10px}
 #card-studio .toggle2 .chip{flex:1;text-align:center}
 #card-studio .cs-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}

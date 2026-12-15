@@ -1,5 +1,5 @@
 "use strict";
-document.getElementById('card-studio').innerHTML="<div class=\"wrap\">\n  <div class=\"studio-grid\">\n    <div class=\"controls\">\n      <div class=\"steps-nav\">\n        <button data-goto=\"0\" class=\"active\"><span class=\"n\">1</span>Paper</button>\n        <button data-goto=\"1\"><span class=\"n\">2</span>Content</button>\n        <button data-goto=\"2\"><span class=\"n\">3</span>Download</button>\n      </div>\n\n      <!-- STEP 1 -->\n      <section class=\"panel active\" id=\"panel-0\">\n        <div class=\"card-block\">\n          <h2>Start with the paper</h2>\n          <p class=\"hint\">The size is your <em>finished</em> card. Folded cards print on a larger sheet that creases down to that size.</p>\n\n          <div class=\"field\">\n            <label>Size <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(finished)</span></label>\n            <div class=\"choices toggle2\" id=\"sizeChoices\"></div>\n          </div>\n\n          <div class=\"field\">\n            <label>Format</label>\n            <div class=\"choices toggle2\" id=\"foldChoices\">\n              <button class=\"chip\" data-fold=\"flat\">Flat <small>single card</small></button>\n              <button class=\"chip\" data-fold=\"folded\">Folded <small>opens up</small></button>\n            </div>\n          </div>\n\n          <div class=\"field\">\n            <label>Orientation</label>\n            <div class=\"choices toggle2\" id=\"orientChoices\">\n              <button class=\"chip\" data-orient=\"portrait\">Portrait <small>taller than wide</small></button>\n              <button class=\"chip\" data-orient=\"landscape\">Landscape <small>wider than tall</small></button>\n            </div>\n          </div>\n\n          <div class=\"field\">\n            <label>Paper color</label>\n            <div class=\"cs-swatches\" id=\"paperSwatches\"></div>\n            <div id=\"paperStockNote\" class=\"note hidden\"></div>\n          </div>\n        </div>\n\n        <div class=\"card-block\">\n          <h2>Envelope</h2>\n          <p class=\"hint\">Add a matching envelope, or skip it.</p>\n          <div class=\"field\">\n            <div class=\"choices toggle2\">\n              <button class=\"chip sel\" data-env=\"no\">No envelope</button>\n              <button class=\"chip\" data-env=\"yes\">Add an envelope</button>\n            </div>\n          </div>\n          <div id=\"envColorField\" class=\"field hidden\">\n            <label>Envelope color <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(20 in stock)</span></label>\n            <div class=\"cs-swatches\" id=\"envSwatches\"></div>\n            <div id=\"envMatchNote\" class=\"note hidden\"></div>\n            <div id=\"envInkNote\" class=\"note hidden\"></div>\n          </div>\n        </div>\n\n        <div class=\"step-actions\"><span></span><button class=\"btn btn-primary\" data-goto=\"1\">Next: your content →</button></div>\n      </section>\n\n      <!-- STEP 2 -->\n      <section class=\"panel\" id=\"panel-1\">\n        <div class=\"card-block\">\n          <h2>Design your card</h2>\n          <p class=\"hint\" id=\"contentHint\">Type your own words, upload artwork, or start from a template.</p>\n\n          <div class=\"side-toggle hidden\" id=\"sideToggle\">\n            <button data-side=\"front\" class=\"sel\">Outside (cover)</button>\n            <button data-side=\"inside\">Inside</button>\n          </div>\n\n          <div class=\"mode-tabs\" id=\"modeTabs\">\n            <button data-mode=\"template\" class=\"sel\">Templates</button>\n            <button data-mode=\"text\">Type your own</button>\n            <button data-mode=\"upload\">Upload artwork</button>\n          </div>\n\n          <div class=\"mode-body\" id=\"mode-template\"><div class=\"tmpl-grid\" id=\"tmplGrid\"></div></div>\n\n          <div class=\"mode-body hidden\" id=\"mode-text\">\n            <div class=\"field\"><label>Your words</label><textarea id=\"textInput\" placeholder=\"Write your message…\"></textarea></div>\n            <div class=\"field\">\n              <label>Font</label>\n              <p class=\"font-note\">Filter by mood — tap as many as you like. Fonts shown match all the moods you pick. Pulled from the Bliss Envelope Studio.</p>\n              <div class=\"mood-row\" id=\"moodRow\"></div>\n              <div class=\"font-groups\" id=\"fontGroups\"></div>\n            </div>\n          </div>\n\n          <div class=\"mode-body hidden\" id=\"mode-upload\">\n            <div class=\"field\"><label>Upload a full-card graphic</label>\n              <input type=\"file\" id=\"imgInput\" accept=\"image/*\">\n              <p class=\"hint\" style=\"margin-top:8px\">Scaled to fill the card and centered. High-resolution files print best. Nothing leaves your browser.</p>\n            </div>\n            <div class=\"switch-row\" style=\"border-top:1px solid var(--bliss-border)\">\n              <div class=\"lbl\">Remove background<small>Drops the white / corner background so the art sits on the paper.</small></div>\n              <label class=\"switch\"><input type=\"checkbox\" id=\"bgRemove\"><span class=\"cs-slider\"></span></label>\n            </div>\n          </div>\n        </div>\n\n        <div class=\"card-block\">\n          <h2>Finish</h2>\n          <div class=\"switch-row\">\n            <div class=\"lbl\">Full bleed<small>Runs color &amp; artwork off all four edges — no border on the deckle edge. Off keeps a safe margin.</small></div>\n            <label class=\"switch\"><input type=\"checkbox\" id=\"fullBleed\"><span class=\"cs-slider\"></span></label>\n          </div>\n        </div>\n\n        <div class=\"step-actions\">\n          <button class=\"btn btn-ghost\" data-goto=\"0\">← Paper</button>\n          <button class=\"btn btn-primary\" data-goto=\"2\">Next: download →</button>\n        </div>\n      </section>\n\n      <!-- STEP 3 -->\n      <section class=\"panel\" id=\"panel-2\">\n        <div class=\"card-block\">\n          <h2>Order your cards</h2>\n          <p class=\"hint\">We print your design on real Bliss cotton paper and ship it to you. Set the quantity and check out — the total shows on the next screen.</p>\n          <div id=\"foldNote\" class=\"note hidden\"><strong>Folded card:</strong> <span id=\"foldInstruction\"></span></div>\n          <div class=\"field\"><label>Quantity</label>\n            <div class=\"qty\">\n              <button type=\"button\" id=\"qtyMinus\" aria-label=\"Fewer\">−</button>\n              <input type=\"number\" id=\"qtyInput\" value=\"25\" min=\"1\" max=\"1000\">\n              <button type=\"button\" id=\"qtyPlus\" aria-label=\"More\">+</button>\n            </div>\n            <p class=\"hint\" id=\"qtyHint\" style=\"margin-top:8px\"></p>\n          </div>\n          <div class=\"field\" style=\"margin-top:12px\"><button class=\"btn btn-primary\" id=\"orderBtn\" style=\"width:100%\">Order these cards →</button></div>\n          <p class=\"hint\" id=\"orderStatus\" style=\"text-align:center\"></p>\n        </div>\n        <div class=\"card-block\">\n          <h2>Just want the file?</h2>\n          <p class=\"hint\">Download the print-ready PDF (300&nbsp;dpi, sized to the sheet, edge to edge) to print yourself or proof.</p>\n          <div class=\"field\"><label>File name</label><input type=\"text\" id=\"fileName\" placeholder=\"bliss-studio-card\"></div>\n          <div class=\"field\"><button class=\"btn btn-ghost\" id=\"downloadBtn\" style=\"width:100%\">Download print-ready PDF</button></div>\n          <p class=\"hint\" id=\"dlStatus\" style=\"text-align:center\"></p>\n        </div>\n        <div class=\"step-actions\"><button class=\"btn btn-ghost\" data-goto=\"1\">← Content</button><span></span></div>\n      </section>\n    </div>\n\n    <div class=\"preview-col\">\n      <div class=\"preview-box\">\n        <h3>Live preview</h3>\n        <p class=\"psub\" id=\"previewSpec\">—</p>\n        <div class=\"stage\">\n          <div><div class=\"face-label\" id=\"frontLabel\">Card</div><canvas id=\"cvFront\" class=\"card-shadow\"></canvas></div>\n          <div id=\"insideWrap\" class=\"hidden\"><div class=\"face-label\">Inside</div><canvas id=\"cvInside\" class=\"card-shadow\"></canvas></div>\n          <div id=\"envWrap\" class=\"hidden\"><div class=\"face-label\">Envelope</div><canvas id=\"cvEnv\" class=\"card-shadow\"></canvas></div>\n        </div>\n        <div class=\"spec-line\" id=\"specLine\"></div>\n        <div style=\"text-align:center\"><button class=\"copy-hex\" id=\"copyHex\">⧉ Copy hex for Shopify swatch</button></div>\n      </div>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\"></div>";
+document.getElementById('card-studio').innerHTML="<div class=\"wrap\">\n  <div class=\"cs-title\"><h1>Card Maker</h1><span class=\"cs-beta\">Beta</span></div>\n  <div class=\"studio-grid\">\n    <div class=\"controls\">\n      <div class=\"steps-nav\">\n        <button data-goto=\"0\" class=\"active\"><span class=\"n\">1</span>Paper</button>\n        <button data-goto=\"1\"><span class=\"n\">2</span>Content</button>\n        <button data-goto=\"2\"><span class=\"n\">3</span>Download</button>\n      </div>\n\n      <!-- STEP 1 -->\n      <section class=\"panel active\" id=\"panel-0\">\n        <div class=\"card-block\">\n          <h2>Start with the paper</h2>\n          <p class=\"hint\">The size is your <em>finished</em> card. Folded cards print on a larger sheet that creases down to that size.</p>\n\n          <div class=\"field\">\n            <label>Size <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(finished)</span></label>\n            <div class=\"choices toggle2\" id=\"sizeChoices\"></div>\n          </div>\n\n          <div class=\"field\">\n            <label>Format</label>\n            <div class=\"choices toggle2\" id=\"foldChoices\">\n              <button class=\"chip\" data-fold=\"flat\">Flat <small>single card</small></button>\n              <button class=\"chip\" data-fold=\"folded\">Folded <small>opens up</small></button>\n            </div>\n          </div>\n\n          <div class=\"field\">\n            <label>Orientation</label>\n            <div class=\"choices toggle2\" id=\"orientChoices\">\n              <button class=\"chip\" data-orient=\"portrait\">Portrait <small>taller than wide</small></button>\n              <button class=\"chip\" data-orient=\"landscape\">Landscape <small>wider than tall</small></button>\n            </div>\n          </div>\n\n          <div class=\"field\">\n            <label>Paper color</label>\n            <div class=\"cs-swatches\" id=\"paperSwatches\"></div>\n            <div id=\"paperStockNote\" class=\"note hidden\"></div>\n          </div>\n\n          <div class=\"field\">\n            <label>Paper edge</label>\n            <div class=\"choices toggle2\" id=\"edgeChoices\" role=\"radiogroup\" aria-label=\"Paper edge\"></div>\n            <div id=\"edgeNote\" class=\"note hidden\"></div>\n          </div>\n        </div>\n\n        <div class=\"card-block\">\n          <h2>Envelope</h2>\n          <p class=\"hint\">Add a matching envelope, or skip it.</p>\n          <div class=\"field\">\n            <div class=\"choices toggle2\">\n              <button class=\"chip sel\" data-env=\"no\">No envelope</button>\n              <button class=\"chip\" data-env=\"yes\">Add an envelope</button>\n            </div>\n          </div>\n          <div id=\"envColorField\" class=\"field hidden\">\n            <label>Envelope color <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(20 in stock)</span></label>\n            <div class=\"cs-swatches\" id=\"envSwatches\"></div>\n            <div id=\"envMatchNote\" class=\"note hidden\"></div>\n            <div id=\"envInkNote\" class=\"note hidden\"></div>\n            <div class=\"switch-row\" style=\"border-top:1px solid var(--bliss-border);margin-top:6px\">\n              <div class=\"lbl\">Address the envelope for me<small>We print the recipient address on the front and your return address on the back flap, $2.50 each.</small></div>\n              <label class=\"switch\"><input type=\"checkbox\" id=\"addressingToggle\"><span class=\"cs-slider\"></span></label>\n            </div>\n            <div id=\"returnAddressField\" class=\"field hidden\" style=\"margin-top:14px\">\n              <label>Your return address <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(printed on the back flap — same for every envelope)</span></label>\n              <input type=\"text\" id=\"returnName\" placeholder=\"Name\" style=\"margin-bottom:8px\">\n              <textarea id=\"returnAddress\" placeholder=\"Street address&#10;City, State ZIP\" style=\"min-height:64px\"></textarea>\n              <p class=\"hint\" style=\"margin-top:8px\">Who you're sending <em>to</em> — the recipient address for the front of the envelope — is set on the next step, once you've chosen how many cards.</p>\n            </div>\n          </div>\n        </div>\n\n        <div class=\"step-actions\"><span></span><button class=\"btn btn-primary\" data-goto=\"1\">Next: your content →</button></div>\n      </section>\n\n      <!-- STEP 2 -->\n      <section class=\"panel\" id=\"panel-1\">\n        <div class=\"card-block\">\n          <h2>Design your card</h2>\n          <p class=\"hint\" id=\"contentHint\">Type your own words, upload artwork, or start from a template.</p>\n\n          <div class=\"side-toggle hidden\" id=\"sideToggle\">\n            <button data-side=\"front\" class=\"sel\">Outside (cover)</button>\n            <button data-side=\"inside\">Inside</button>\n          </div>\n\n          <div class=\"mode-tabs\" id=\"modeTabs\">\n            <button data-mode=\"template\" class=\"sel\">Templates</button>\n            <button data-mode=\"text\">Type your own</button>\n            <button data-mode=\"upload\">Upload artwork</button>\n          </div>\n\n          <div class=\"mode-body\" id=\"mode-template\"><div class=\"tmpl-grid\" id=\"tmplGrid\"></div></div>\n\n          <div class=\"mode-body hidden\" id=\"mode-text\">\n            <div class=\"field\"><label>Your words</label><textarea id=\"textInput\" placeholder=\"Write your message…\"></textarea></div>\n            <div class=\"field\">\n              <label>Font</label>\n              <p class=\"font-note\">Filter by mood — tap as many as you like. Fonts shown match all the moods you pick. Pulled from the Bliss Envelope Studio.</p>\n              <div class=\"mood-row\" id=\"moodRow\"></div>\n              <div class=\"font-groups\" id=\"fontGroups\"></div>\n            </div>\n          </div>\n\n          <div class=\"mode-body hidden\" id=\"mode-upload\">\n            <div class=\"field\"><label>Upload a full-card graphic</label>\n              <input type=\"file\" id=\"imgInput\" accept=\"image/*\">\n              <p class=\"hint\" style=\"margin-top:8px\">Scaled to fill the card and centered. High-resolution files print best. Nothing leaves your browser.</p>\n            </div>\n            <div class=\"switch-row\" style=\"border-top:1px solid var(--bliss-border)\">\n              <div class=\"lbl\">Remove background<small>Drops the white / corner background so the art sits on the paper.</small></div>\n              <label class=\"switch\"><input type=\"checkbox\" id=\"bgRemove\"><span class=\"cs-slider\"></span></label>\n            </div>\n          </div>\n        </div>\n\n        <div class=\"card-block\">\n          <h2>Finish</h2>\n          <div class=\"switch-row\">\n            <div class=\"lbl\">Full bleed<small>Runs color &amp; artwork off all four edges — no border on the deckle edge. Off keeps a safe margin.</small></div>\n            <label class=\"switch\"><input type=\"checkbox\" id=\"fullBleed\"><span class=\"cs-slider\"></span></label>\n          </div>\n        </div>\n\n        <div class=\"step-actions\">\n          <button class=\"btn btn-ghost\" data-goto=\"0\">← Paper</button>\n          <button class=\"btn btn-primary\" data-goto=\"2\">Next: download →</button>\n        </div>\n      </section>\n\n      <!-- STEP 3 -->\n      <section class=\"panel\" id=\"panel-2\">\n        <div class=\"card-block\">\n          <h2>Order your cards</h2>\n          <p class=\"hint\">We print your design on real Bliss cotton paper and ship it to you. Set the quantity and check out — the total shows on the next screen.</p>\n          <div id=\"foldNote\" class=\"note hidden\"><strong>Folded card:</strong> <span id=\"foldInstruction\"></span></div>\n          <div class=\"field\"><label>Quantity</label>\n            <div class=\"qty\">\n              <button type=\"button\" id=\"qtyMinus\" aria-label=\"Fewer\">−</button>\n              <input type=\"number\" id=\"qtyInput\" value=\"25\" min=\"1\" max=\"1000\">\n              <button type=\"button\" id=\"qtyPlus\" aria-label=\"More\">+</button>\n            </div>\n            <p class=\"hint\" id=\"qtyHint\" style=\"margin-top:8px\"></p>\n          </div>\n          <div id=\"recipientSingleField\" class=\"field hidden\">\n            <label>Recipient address</label>\n            <input type=\"text\" id=\"recipientName\" placeholder=\"Name\" style=\"margin-bottom:8px\">\n            <textarea id=\"recipientAddress\" placeholder=\"Street address&#10;City, State ZIP\" style=\"min-height:64px\"></textarea>\n          </div>\n          <div id=\"recipientListField\" class=\"field hidden\">\n            <label>Mailing list <span style=\"text-transform:none;letter-spacing:0;font-weight:400\">(CSV or Excel — name, address)</span></label>\n            <input type=\"file\" id=\"mailingListInput\" accept=\".csv,.xlsx,.xls\">\n            <p class=\"hint\" style=\"margin-top:8px\">We'll address each envelope from your list by hand for this order. Automatic per-envelope printing is coming.</p>\n          </div>\n          <div class=\"field\" style=\"margin-top:12px\"><button class=\"btn btn-primary\" id=\"orderBtn\" style=\"width:100%\">Order these cards →</button></div>\n          <p class=\"hint\" id=\"orderStatus\" style=\"text-align:center\"></p>\n        </div>\n        <div class=\"card-block\">\n          <h2>Just want the file?</h2>\n          <p class=\"hint\">Download the print-ready PDF (300&nbsp;dpi, sized to the sheet, edge to edge) to print yourself or proof.</p>\n          <div class=\"field\"><label>File name</label><input type=\"text\" id=\"fileName\" placeholder=\"bliss-studio-card\"></div>\n          <div class=\"field\"><button class=\"btn btn-ghost\" id=\"downloadBtn\" style=\"width:100%\">Download print-ready PDF</button></div>\n          <p class=\"hint\" id=\"dlStatus\" style=\"text-align:center\"></p>\n        </div>\n        <div class=\"step-actions\"><button class=\"btn btn-ghost\" data-goto=\"1\">← Content</button><span></span></div>\n      </section>\n    </div>\n\n    <div class=\"preview-col\">\n      <div class=\"preview-box\">\n        <h3>Live preview</h3>\n        <p class=\"psub\" id=\"previewSpec\">—</p>\n        <div class=\"stage\">\n          <div><div class=\"face-label\" id=\"frontLabel\">Card</div><canvas id=\"cvFront\" class=\"card-shadow\"></canvas></div>\n          <div id=\"insideWrap\" class=\"hidden\"><div class=\"face-label\">Inside</div><canvas id=\"cvInside\" class=\"card-shadow\"></canvas></div>\n          <div id=\"envWrap\" class=\"hidden\"><div class=\"face-label\">Envelope</div><canvas id=\"cvEnv\" class=\"card-shadow\"></canvas></div>\n        </div>\n        <div class=\"spec-line\" id=\"specLine\"></div>\n        <div style=\"text-align:center\"><button class=\"copy-hex\" id=\"copyHex\">⧉ Copy hex for Shopify swatch</button></div>\n      </div>\n    </div>\n  </div>\n</div>\n<div class=\"toast\" id=\"toast\"></div>";
 /* ============================================================================
    Card Studio v1 — Bliss Studio.  Client-side; canvas preview + jsPDF export.
    SIZE = the finished/closed card. A folded card prints on a bigger sheet that
@@ -12,7 +12,7 @@ document.getElementById('card-studio').innerHTML="<div class=\"wrap\">\n  <div c
 /* Finished (closed) dims, portrait base [w,h], + the sheet a folded card prints on. */
 const SIZES = {
   '5x7':  { label:'5 × 7', w:5.0,  h:7.0,  foldSheet:'7×10' },
-  'A6':   { label:'A6',    w:4.75, h:6.5,  foldSheet:'A5'   },
+  'A6':   { label:'A6',    w:4.25, h:6.0,  foldSheet:'A5'   },
   'RSVP': { label:'3.5 × 5 (A1)', w:3.5, h:5.0, foldSheet:'5×7'  }
 };
 
@@ -36,6 +36,27 @@ const ENV_DARK = ['Black','Navy','Burgundy','Brick Red'];
 function availablePaper(){
   if(state.fold==='folded' && (state.size==='5x7'||state.size==='A6')) return ['Ivory','White'];
   return PAPER_COLORS.map(c=>c[0]);
+}
+
+/* Paper edge: colors are deckle only; White/Ivory also come cut; gold trim is
+   White/Ivory, flat only, in the 5x7, A6 and small (A1, printed on RSVP stock) sizes. */
+const EDGES = { deckle:'Deckle', cut:'Cut', gold:'Gold trim' };
+function availableEdges(){
+  if(state.paper!=='White' && state.paper!=='Ivory') return ['deckle'];
+  const e=['deckle','cut'];
+  if(state.fold==='flat') e.push('gold');
+  return e;
+}
+function ensureEdge(){ if(!availableEdges().includes(state.edge)) state.edge='deckle'; }
+function buildEdges(){
+  ensureEdge(); const el=$('#edgeChoices'); el.innerHTML=''; const av=availableEdges();
+  for(const k of av){ const b=document.createElement('button'); b.type='button'; b.className='chip'+(state.edge===k?' sel':'');
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked',state.edge===k?'true':'false'); b.textContent=EDGES[k];
+    b.onclick=()=>{state.edge=k;refreshAll();}; el.appendChild(b); }
+  const note=$('#edgeNote');
+  if(av.length===1){ note.classList.remove('hidden'); note.textContent='Colored paper comes with a deckle edge. White and Ivory also come cut or with gold trim.'; }
+  else if(!av.includes('gold')){ note.classList.remove('hidden'); note.textContent='Gold trim comes on flat cards only.'; }
+  else note.classList.add('hidden');
 }
 
 /* Envelope Studio font set (display fonts + moods). */
@@ -82,12 +103,25 @@ const INSIDE_TEMPLATES = [
 function tmplSet(side){ return side==='inside'?INSIDE_TEMPLATES:FRONT_TEMPLATES; }
 
 const DPI = 300;
-const WORKER_URL = 'https://bliss-tools.still-sun-d335.workers.dev'; // Card Studio backend (swap if the Worker is named differently)
+const SHOP_ORIGIN = 'https://blisscottonpaper.com';
+
+/* Native-cart checkout: real Shopify products, no backend. Card Studio -> Shopify's
+   own /cart/add (classic form, carries the design file as a line-item property),
+   then a return_to hop back here adds the remaining items via /cart/add.js (same
+   origin at that point) before sending the customer to /cart. */
+const VARIANTS = {
+  paperFlat:   { '5x7':53958937215292, 'A6':53958937248060, 'RSVP':53958937280828 },
+  paperFold:   { '5x7':53958937313596, 'A6':53958937346364, 'RSVP':53958937379132 },
+  print:       { '5x7':53958937411900, 'A6':53958937444668, 'RSVP':53958937477436 },
+  envelope:    { 'A7':53958937510204,  'A6':53958937542972, 'RSVP':53958937575740 },
+  addressing:  53958937608508
+};
 
 function blankFace(){ return { mode:'template', template:'blank', text:'', font:'Cormorant Garamond', image:null, rawImage:null }; }
 const state = {
   size:'5x7', orientation:'portrait', fold:'flat',
-  paper:'Ivory', envelope:false, envColor:'Ivory',
+  paper:'Ivory', edge:'deckle', envelope:false, envColor:'Ivory', addressing:false,
+  returnName:'', returnAddress:'', recipientName:'', recipientAddress:'', mailingListFile:null,
   fullBleed:false, qty:25, activeSide:'front', moods:new Set(),
   faces:{ front:blankFace(), inside:blankFace() }
 };
@@ -218,11 +252,13 @@ function buildSwatches(){
 
   const e=$('#envSwatches');e.innerHTML='';
   for(const [name,hex] of ENV_COLORS){
-    const d=document.createElement('button');d.className='cs-swatch'+(state.envColor===name?' sel':'');
+    const blocked = state.addressing && ENV_DARK.includes(name);
+    const d=document.createElement('button');d.className='cs-swatch'+(state.envColor===name?' sel':'')+(blocked?' off':'');
     d.innerHTML=`<div class="cs-dot" style="background:${hex}"></div><div class="nm">${name}</div>`;
-    d.onclick=()=>{state.envColor=name;refreshAll();};e.appendChild(d);
+    if(!blocked) d.onclick=()=>{state.envColor=name;refreshAll();};e.appendChild(d);
   }
 }
+function ensureEnvColor(){ if(state.addressing && ENV_DARK.includes(state.envColor)){ state.envColor='Ivory'; } }
 function ensurePaper(){ if(!availablePaper().includes(state.paper)){ state.paper='Ivory'; syncEnvMatch(); } }
 function buildMoods(){
   const row=$('#moodRow');row.innerHTML='';
@@ -268,10 +304,16 @@ function syncEnvMatch(){
 
 /* ---------- refresh ---------- */
 function refreshAll(){
-  buildSizes();buildSwatches();
+  buildSizes();buildSwatches();buildEdges();
   $$('[data-env]').forEach(c=>c.classList.toggle('sel',(c.dataset.env==='yes')===state.envelope));
   $('#envColorField').classList.toggle('hidden',!state.envelope);
   $('#fullBleed').checked=state.fullBleed;
+  $('#addressingToggle').checked=state.addressing;
+  if(!state.envelope) state.addressing=false;
+  $('#returnAddressField').classList.toggle('hidden',!state.addressing);
+  const singleRecipient = (state.qty||1)===1;
+  $('#recipientSingleField').classList.toggle('hidden', !(state.addressing && singleRecipient));
+  $('#recipientListField').classList.toggle('hidden', !(state.addressing && !singleRecipient));
 
   const ink=$('#envInkNote');
   if(state.envelope && ENV_DARK.includes(state.envColor)){ ink.classList.remove('hidden'); ink.innerHTML=`Note: we print CMYK (no white ink), so a dark <strong>${state.envColor}</strong> envelope can't take a printed address legibly. Fine as a color choice — just not for printed-on text.`; }
@@ -294,11 +336,12 @@ function refreshAll(){
 
   const s=SIZES[state.size], d=finishedDims(), ps=printSheet();
   const dbl = state.fold==='folded' && faceHasContent(state.faces.inside,'inside');
-  $('#previewSpec').textContent=`${s.label} · ${state.fold} · ${state.orientation} · ${state.paper}${state.envelope?' + '+state.envColor+' envelope':''}`;
+  $('#previewSpec').textContent=`${s.label} · ${state.fold} · ${state.orientation} · ${state.paper} · ${EDGES[state.edge]}${state.envelope?' + '+state.envColor+' envelope':''}`;
   const sides = state.fold==='folded' ? (dbl?' · double-sided':' · single-sided (blank inside)') : '';
+  const dimStr = `${(+Math.min(d.w,d.h).toFixed(2))}" × ${(+Math.max(d.w,d.h).toFixed(2))}"`;
   const base = state.fold==='folded'
-    ? `Folds to ${(+d.w.toFixed(2))}" × ${(+d.h.toFixed(2))}" · prints on ${s.foldSheet}${sides}`
-    : `${(+d.w.toFixed(2))}" × ${(+d.h.toFixed(2))}"`;
+    ? `Folds to ${dimStr} · prints on ${s.foldSheet}${sides}`
+    : dimStr;
   $('#specLine').innerHTML=`${base} &nbsp;·&nbsp; ${state.fullBleed?'full bleed':'safe margin'} &nbsp;·&nbsp; ${DPI}&nbsp;dpi`;
 
   const q=state.qty||1; const qh=$('#qtyHint'); if(qh) qh.textContent = `${q} card${q>1?'s':''} · total shown at checkout`;
@@ -323,6 +366,12 @@ $('#modeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-mode
 $('#sideToggle').addEventListener('click',e=>{const b=e.target.closest('[data-side]');if(b){state.activeSide=b.dataset.side;refreshAll();}});
 $('#textInput').addEventListener('input',e=>{face().text=e.target.value;renderPreviewCanvas(state.activeSide==='inside'?$('#cvInside'):$('#cvFront'),face(),state.activeSide);});
 $('#fullBleed').addEventListener('change',e=>{state.fullBleed=e.target.checked;refreshAll();});
+$('#addressingToggle').addEventListener('change',e=>{state.addressing=e.target.checked;ensureEnvColor();refreshAll();});
+$('#returnName').addEventListener('input',e=>{state.returnName=e.target.value;});
+$('#returnAddress').addEventListener('input',e=>{state.returnAddress=e.target.value;});
+$('#recipientName').addEventListener('input',e=>{state.recipientName=e.target.value;});
+$('#recipientAddress').addEventListener('input',e=>{state.recipientAddress=e.target.value;});
+$('#mailingListInput').addEventListener('change',e=>{state.mailingListFile=e.target.files[0]||null;});
 $('#bgRemove').addEventListener('change',()=>{applyBg();refreshAll();});
 $('#imgInput').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;const img=new Image();img.onload=()=>{const f=face();f.rawImage=img;f.mode='upload';applyBg();refreshAll();};img.src=URL.createObjectURL(file);});
 $('#copyHex').addEventListener('click',()=>{const hex=paperHex().toUpperCase();navigator.clipboard&&navigator.clipboard.writeText(hex);toast('Copied '+hex+' — paste into the Shopify variant swatch');});
@@ -367,25 +416,70 @@ async function exportPDF(){
   pdf.save(name+'.pdf');
   status.textContent='Downloaded '+name+'.pdf';toast('Print-ready PDF downloaded');
 }
-function orderConfig(){
-  return { size:state.size, fold:state.fold, orientation:state.orientation, paperColor:state.paper,
-    sides:printSides(), quantity:state.qty||1,
-    envelope:{ on:state.envelope, color:state.envColor },
-    addressing:{ on:false } };
+/* Native-cart order flow (no backend):
+   1. A real <form> multipart POST to Shopify's own /cart/add carries the
+      PRINTING line item + the design PDF as a file line-item property. This
+      is a full page navigation (required for file-upload properties to work).
+   2. return_to sends the browser back to THIS page with ?continue=1&items=...
+      encoding the remaining cart lines (paper, envelope, addressing).
+   3. On that reload, continuePendingOrder() adds those via /cart/add.js
+      (same-origin now, so no cross-site cookie issues), then redirects to /cart. */
+function envelopeSizeKey(){ return {'5x7':'A7','A6':'A6','RSVP':'RSVP'}[state.size]; }
+function orderLineItems(){
+  const qty=state.qty||1, sides=printSides();
+  const paperMap = state.fold==='folded' ? VARIANTS.paperFold : VARIANTS.paperFlat;
+  const items=[ { id:paperMap[state.size], quantity:qty } ];
+  if(state.envelope){
+    items.push({ id:VARIANTS.envelope[envelopeSizeKey()], quantity:qty });
+    if(state.addressing) items.push({ id:VARIANTS.addressing, quantity:qty });
+  }
+  return { printItem:{ id:VARIANTS.print[state.size], quantity:qty*sides }, restItems:items };
+}
+function setFileInput(input,blob,filename){
+  const file=new File([blob],filename,{type:'application/pdf'});
+  const dt=new DataTransfer(); dt.items.add(file); input.files=dt.files;
 }
 async function orderCards(){
   const btn=$('#orderBtn'), status=$('#orderStatus');
   btn.disabled=true; status.textContent='Preparing your order…';
   try{
     const pdf=await buildPdf();
-    const b64=(pdf.output('datauristring').split(',')[1])||'';
+    const blob=pdf.output('blob');
     const name=slug($('#fileName').value||'bliss-studio-card');
-    const r=await fetch(WORKER_URL+'/order',{ method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ name, pdfBase64:b64, config:orderConfig() }) });
-    const j=await r.json().catch(()=>({ok:false,error:'bad response'}));
-    if(!r.ok || !j.ok) throw new Error(j.error||('HTTP '+r.status));
-    status.textContent='Taking you to checkout…';
-    window.location.href=j.checkoutUrl;
+    const {printItem,restItems}=orderLineItems();
+    const cardSummary=`${SIZES[state.size].label} ${state.fold} ${state.orientation} · ${state.paper} · ${EDGES[state.edge]}`+(state.envelope?` + ${state.envColor} envelope`:'');
+
+    const returnUrl=new URL(SHOP_ORIGIN+'/pages/card-studio-finish');
+    returnUrl.searchParams.set('items',JSON.stringify(restItems));
+
+    const form=document.createElement('form');
+    form.method='post'; form.enctype='multipart/form-data'; form.action=SHOP_ORIGIN+'/cart/add'; form.style.display='none';
+    const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;form.appendChild(i);};
+    add('id',printItem.id); add('quantity',printItem.quantity);
+    add('properties[Card]',cardSummary);
+    add('properties[Paper]',`${state.paper} · ${EDGES[state.edge]}`);
+    add('properties[Sides]',String(printSides()));
+    add('return_to',returnUrl.pathname+returnUrl.search);
+    const fileInput=document.createElement('input');
+    fileInput.type='file'; fileInput.name='properties[Design File]'; fileInput.style.display='none';
+    form.appendChild(fileInput);
+    setFileInput(fileInput,blob,name+'.pdf');
+
+    if(state.addressing){
+      const singleRecipient=(state.qty||1)===1;
+      if(state.returnName||state.returnAddress) add('properties[Return Address]',`${state.returnName}\n${state.returnAddress}`.trim());
+      if(singleRecipient){
+        if(state.recipientName||state.recipientAddress) add('properties[Recipient Address]',`${state.recipientName}\n${state.recipientAddress}`.trim());
+      } else if(state.mailingListFile){
+        const csvInput=document.createElement('input');
+        csvInput.type='file'; csvInput.name='properties[Mailing List]'; csvInput.style.display='none';
+        form.appendChild(csvInput);
+        const dt=new DataTransfer(); dt.items.add(state.mailingListFile); csvInput.files=dt.files;
+      }
+    }
+    document.body.appendChild(form);
+    status.textContent='Sending your design to checkout…';
+    form.submit();
   }catch(err){
     console.error(err);
     status.textContent='Could not start checkout ('+err.message+'). You can still download the PDF below.';

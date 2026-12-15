@@ -85,6 +85,9 @@
   .chip small{display:block;color:var(--bliss-text-mid);font-size:.78rem;margin-top:2px}
   .chip:hover{border-color:var(--bliss-navy-mid)}
   .chip.sel{border-color:var(--bliss-navy);background:#fff;box-shadow:0 0 0 2px rgba(20,40,60,.12)}
+  .cs-title{display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+  .cs-title h1{font-family:var(--font-serif);font-weight:600;color:var(--bliss-navy);font-size:2.1rem;margin:0}
+  .cs-beta{font-family:var(--font-sans);font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:20px;padding:3px 10px;background:#fdf1de;color:#8a5a2f;border:1px solid #ecd3ab}
   .toggle2{display:flex;gap:10px}
   .toggle2 .chip{flex:1;text-align:center}
 
@@ -219,6 +222,7 @@
 </header>
 
 <div class="wrap">
+  <div class="cs-title"><h1>Card Maker</h1><span class="cs-beta">Beta</span></div>
   <div class="studio-grid">
     <div class="controls">
       <div class="steps-nav">
@@ -258,6 +262,12 @@
             <label>Paper color</label>
             <div class="cs-swatches" id="paperSwatches"></div>
             <div id="paperStockNote" class="note hidden"></div>
+          </div>
+
+          <div class="field">
+            <label>Paper edge</label>
+            <div class="choices toggle2" id="edgeChoices" role="radiogroup" aria-label="Paper edge"></div>
+            <div id="edgeNote" class="note hidden"></div>
           </div>
         </div>
 
@@ -446,6 +456,27 @@ function availablePaper(){
   return PAPER_COLORS.map(c=>c[0]);
 }
 
+/* Paper edge: colors are deckle only; White/Ivory also come cut; gold trim is
+   White/Ivory, flat only, in the 5x7, A6 and small (A1, printed on RSVP stock) sizes. */
+const EDGES = { deckle:'Deckle', cut:'Cut', gold:'Gold trim' };
+function availableEdges(){
+  if(state.paper!=='White' && state.paper!=='Ivory') return ['deckle'];
+  const e=['deckle','cut'];
+  if(state.fold==='flat') e.push('gold');
+  return e;
+}
+function ensureEdge(){ if(!availableEdges().includes(state.edge)) state.edge='deckle'; }
+function buildEdges(){
+  ensureEdge(); const el=$('#edgeChoices'); el.innerHTML=''; const av=availableEdges();
+  for(const k of av){ const b=document.createElement('button'); b.type='button'; b.className='chip'+(state.edge===k?' sel':'');
+    b.setAttribute('role','radio'); b.setAttribute('aria-checked',state.edge===k?'true':'false'); b.textContent=EDGES[k];
+    b.onclick=()=>{state.edge=k;refreshAll();}; el.appendChild(b); }
+  const note=$('#edgeNote');
+  if(av.length===1){ note.classList.remove('hidden'); note.textContent='Colored paper comes with a deckle edge. White and Ivory also come cut or with gold trim.'; }
+  else if(!av.includes('gold')){ note.classList.remove('hidden'); note.textContent='Gold trim comes on flat cards only.'; }
+  else note.classList.add('hidden');
+}
+
 /* Envelope Studio font set (display fonts + moods). */
 const FONTS = [
   ['Ballet',['Whimsical','Botanical']],['Monsieur La Doulaise',['Vintage','Elegant']],
@@ -507,7 +538,7 @@ const VARIANTS = {
 function blankFace(){ return { mode:'template', template:'blank', text:'', font:'Cormorant Garamond', image:null, rawImage:null }; }
 const state = {
   size:'5x7', orientation:'portrait', fold:'flat',
-  paper:'Ivory', envelope:false, envColor:'Ivory', addressing:false,
+  paper:'Ivory', edge:'deckle', envelope:false, envColor:'Ivory', addressing:false,
   returnName:'', returnAddress:'', recipientName:'', recipientAddress:'', mailingListFile:null,
   fullBleed:false, qty:25, activeSide:'front', moods:new Set(),
   faces:{ front:blankFace(), inside:blankFace() }
@@ -691,7 +722,7 @@ function syncEnvMatch(){
 
 /* ---------- refresh ---------- */
 function refreshAll(){
-  buildSizes();buildSwatches();
+  buildSizes();buildSwatches();buildEdges();
   $$('[data-env]').forEach(c=>c.classList.toggle('sel',(c.dataset.env==='yes')===state.envelope));
   $('#envColorField').classList.toggle('hidden',!state.envelope);
   $('#fullBleed').checked=state.fullBleed;
@@ -723,7 +754,7 @@ function refreshAll(){
 
   const s=SIZES[state.size], d=finishedDims(), ps=printSheet();
   const dbl = state.fold==='folded' && faceHasContent(state.faces.inside,'inside');
-  $('#previewSpec').textContent=`${s.label} · ${state.fold} · ${state.orientation} · ${state.paper}${state.envelope?' + '+state.envColor+' envelope':''}`;
+  $('#previewSpec').textContent=`${s.label} · ${state.fold} · ${state.orientation} · ${state.paper} · ${EDGES[state.edge]}${state.envelope?' + '+state.envColor+' envelope':''}`;
   const sides = state.fold==='folded' ? (dbl?' · double-sided':' · single-sided (blank inside)') : '';
   const dimStr = `${(+Math.min(d.w,d.h).toFixed(2))}" × ${(+Math.max(d.w,d.h).toFixed(2))}"`;
   const base = state.fold==='folded'
@@ -834,7 +865,7 @@ async function orderCards(){
     const blob=pdf.output('blob');
     const name=slug($('#fileName').value||'bliss-studio-card');
     const {printItem,restItems}=orderLineItems();
-    const cardSummary=`${SIZES[state.size].label} ${state.fold} ${state.orientation} · ${state.paper}`+(state.envelope?` + ${state.envColor} envelope`:'');
+    const cardSummary=`${SIZES[state.size].label} ${state.fold} ${state.orientation} · ${state.paper} · ${EDGES[state.edge]}`+(state.envelope?` + ${state.envColor} envelope`:'');
 
     const returnUrl=new URL(SHOP_ORIGIN+'/pages/card-studio-finish');
     returnUrl.searchParams.set('items',JSON.stringify(restItems));
@@ -844,6 +875,7 @@ async function orderCards(){
     const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;form.appendChild(i);};
     add('id',printItem.id); add('quantity',printItem.quantity);
     add('properties[Card]',cardSummary);
+    add('properties[Paper]',`${state.paper} · ${EDGES[state.edge]}`);
     add('properties[Sides]',String(printSides()));
     add('return_to',returnUrl.pathname+returnUrl.search);
     const fileInput=document.createElement('input');
